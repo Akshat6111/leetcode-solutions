@@ -5,17 +5,11 @@ public:
         int maxi = 0;
         for(int i=0;i<n;i++){
             vector<int> freq(256,0);
-            string a = "";
             for(int j=i;j<n;j++){
-                if(freq[s[j]]==0){
-                    a += s[j];
-                    freq[s[j]]++;
-                    maxi = max(maxi,(int)a.size());
-                    
-                }
-                else{
-                    break;
-                }
+                if(freq[s[j]]==1) break;
+                int length = j-i+1;
+                maxi = max(maxi,length);
+                freq[s[j]]++;
             }
         }
         return maxi;
